@@ -1194,6 +1194,24 @@ async function loadChurchMembers(churchId) {
     return;
   }
 
+  // Load the active permission catalogue.
+  const {
+    data: permissionCatalogue,
+    error: catalogueError
+  } = await supabaseClient
+    .from("church_permission_catalog")
+    .select(
+      "permission_code, permission_name, description, feature_category"
+    )
+    .eq("is_active", true)
+    .neq("feature_category", "members")
+    .order("feature_category")
+    .order("permission_name");
+
+  // Identify the currently signed-in administrator.
+  const { data: authData } = await supabaseClient.auth.getUser();
+  const currentUserId = authData?.user?.id || null;
+
   message.textContent =
     members.length + " church member(s) available. Enter a name or email to search.";
 
@@ -1242,6 +1260,167 @@ async function loadChurchMembers(churchId) {
     }
 
     message.textContent = "Member account selected.";
+  }
+
+  // Display and manage permissions for the selected member.
+  async function renderMemberPermissionControls(member) {
+    const controls = document.getElementById("memberPermissionControls");
+    const permissionMessage =
+      document.getElementById("memberPermissionMessage");
+
+    if (!controls) return;
+
+    controls.replaceChildren();
+
+    if (permissionMessage) {
+      permissionMessage.textContent = "";
+    }
+
+    if (catalogueError || !permissionCatalogue) {
+      controls.textContent =
+        "Unable to load the permission catalogue. Please refresh and try again.";
+      return;
+    }
+
+    if (
+      member.role === "church_admin" ||
+      member.user_id === currentUserId
+    ) {
+      controls.textContent =
+        "Permissions cannot be managed for this account.";
+      return;
+    }
+
+    const groups = {
+      dashboard: "Dashboard Access",
+      events: "Special Services & Events",
+      programme: "Digital Service Programme",
+      readings: "Scripture Readings",
+      branding: "Church Branding"
+    };
+
+    const codes = Array.isArray(member.permission_codes)
+      ? member.permission_codes
+      : [];
+
+    permissionCatalogue.forEach(function(permission) {
+      const category = permission.feature_category;
+
+      if (!groups[category]) return;
+
+      let group = controls.querySelector(
+        '[data-permission-group="' + category + '"]'
+      );
+
+      if (!group) {
+        group = document.createElement("div");
+        group.className = "member-permission-group";
+        group.dataset.permissionGroup = category;
+
+        const heading = document.createElement("h5");
+        heading.textContent = groups[category];
+
+        group.appendChild(heading);
+        controls.appendChild(group);
+      }
+
+      const row = document.createElement("div");
+      row.className = "member-permission-item";
+
+      const information = document.createElement("div");
+
+      const name = document.createElement("strong");
+      name.textContent = permission.permission_name;
+
+      const description = document.createElement("p");
+      description.textContent = permission.description || "";
+
+      information.appendChild(name);
+      information.appendChild(description);
+
+      const granted = codes.includes(permission.permission_code);
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className =
+        "member-permission-button" + (granted ? " revoke" : "");
+
+      button.textContent = granted ? "Revoke" : "Grant";
+
+      button.addEventListener("click", async function() {
+        button.disabled = true;
+        button.textContent = granted ? "Revoking..." : "Granting...";
+
+        if (permissionMessage) {
+          permissionMessage.textContent = "";
+        }
+
+        const rpcName = granted
+          ? "admin_revoke_church_permission"
+          : "admin_grant_church_permission";
+
+        const rpcArguments = granted
+          ? {
+              p_church_id: churchId,
+              p_membership_id: member.membership_id,
+              p_permission_code: permission.permission_code,
+              p_reason: "Updated by Church Administrator"
+            }
+          : {
+              p_church_id: churchId,
+              p_membership_id: member.membership_id,
+              p_permission_code: permission.permission_code,
+              p_expires_at: null,
+              p_reason: "Granted by Church Administrator"
+            };
+
+        const { error } = await supabaseClient.rpc(
+          rpcName,
+          rpcArguments
+        );
+
+        if (error) {
+          button.disabled = false;
+          button.textContent = granted ? "Revoke" : "Grant";
+
+          if (permissionMessage) {
+            permissionMessage.textContent =
+              "The permission could not be updated. Please try again.";
+          }
+          return;
+        }
+
+        if (granted) {
+          member.permission_codes = codes.filter(function(code) {
+            return code !== permission.permission_code;
+          });
+        } else {
+          member.permission_codes = [
+            ...codes,
+            permission.permission_code
+          ];
+        }
+
+        displayMemberDetails(member);
+        renderMemberPermissionControls(member);
+
+        if (permissionMessage) {
+          permissionMessage.textContent = granted
+            ? "Permission revoked successfully."
+            : "Permission granted successfully.";
+        }
+      });
+
+      row.appendChild(information);
+      row.appendChild(button);
+      group.appendChild(row);
+    });
+
+    const dashboardNote = document.createElement("p");
+    dashboardNote.textContent =
+      "Dashboard Access allows entry to the administration workspace. It does not automatically grant access to individual features.";
+
+    controls.prepend(dashboardNote);
   }
 
   // Save the selected member's church display name.
@@ -1363,6 +1542,7 @@ async function loadChurchMembers(churchId) {
         }
 
         displayMemberDetails(member);
+        renderMemberPermissionControls(member);
       });
 
 
