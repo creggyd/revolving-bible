@@ -599,6 +599,48 @@ body.theme-charcoal-gold {
   background: #edf2ed;
 }
 
+/* Member Search Results Dropdown */
+
+#memberSearchResults {
+  margin-top: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 6px;
+}
+
+#memberSearchResults .member-search-result {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+#memberSearchResults .member-search-result:last-child {
+  border-bottom: none;
+}
+
+#memberSearchResults .member-search-result:hover {
+  background: #edf2ed;
+  color: var(--green);
+}
+
+#memberSearchResults p {
+  padding: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .member-details-placeholder {
   color: var(--muted);
   background: #f4f6f3;
