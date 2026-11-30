@@ -963,7 +963,8 @@ body.theme-charcoal-gold {
     </div>
 
     <!-- RIGHT PANEL: SELECTED MEMBER DETAILS -->
-    
+    <div class="member-details-panel" id="selectedMemberDetails">
+  <h3>Selected Member Account</h3>
 <div id="selectedMemberProfile"></div>
 
 <div class="member-name-editor">
@@ -1058,9 +1059,6 @@ function applyChurchTheme(themeKey) {
   }
 }
 
-
-
-
 async function loadChurchMembers(churchId) {
   const message = document.getElementById("userAccessMessage");
   const searchInput = document.getElementById("memberSearch");
@@ -1104,6 +1102,7 @@ async function loadChurchMembers(churchId) {
     members.length + " church member(s) available. Enter a name or email to search.";
 
   function displayMemberDetails(member) {
+   detailsContainer.classList.remove("hidden");
     profileContainer.replaceChildren();
     permissionsContainer.replaceChildren();
 
@@ -1149,6 +1148,67 @@ async function loadChurchMembers(churchId) {
     message.textContent = "Member account selected.";
   }
 
+  // Save the selected member's church display name.
+  const displayNameInput = document.getElementById("memberDisplayNameInput");
+  const saveDisplayNameButton = document.getElementById("saveMemberDisplayNameButton");
+  const profileMessage = document.getElementById("memberProfileMessage");
+
+  let selectedMember = null;
+
+  if (saveDisplayNameButton && displayNameInput) {
+    saveDisplayNameButton.addEventListener("click", async function() {
+      if (!selectedMember) {
+        if (profileMessage) {
+          profileMessage.textContent = "Please select a church member first.";
+        }
+        return;
+      }
+
+      const newDisplayName = displayNameInput.value.trim();
+
+      if (newDisplayName.length < 2 || newDisplayName.length > 100) {
+        if (profileMessage) {
+          profileMessage.textContent =
+            "Please enter a display name between 2 and 100 characters.";
+        }
+        return;
+      }
+
+      saveDisplayNameButton.disabled = true;
+      saveDisplayNameButton.textContent = "Saving...";
+
+      const { error } = await supabaseClient.rpc(
+        "admin_update_member_display_name",
+        {
+          p_church_id: churchId,
+          p_membership_id: selectedMember.membership_id,
+          p_display_name: newDisplayName
+        }
+      );
+
+      saveDisplayNameButton.disabled = false;
+      saveDisplayNameButton.textContent = "Save Display Name";
+
+      if (error) {
+        if (profileMessage) {
+          profileMessage.textContent =
+            "Unable to update the display name. Please try again.";
+        }
+        return;
+      }
+
+      selectedMember.display_name = newDisplayName;
+
+      if (profileMessage) {
+        profileMessage.textContent = "Display name updated successfully.";
+      }
+
+      displayMemberDetails(selectedMember);
+      displayNameInput.value = newDisplayName;
+    });
+  }
+
+  
   searchButton.addEventListener("click", function() {
     const searchTerm = searchInput.value.trim().toLowerCase();
 
@@ -1188,12 +1248,27 @@ async function loadChurchMembers(churchId) {
         " — " +
         (member.email || "Email unavailable");
 
+     
       result.addEventListener("click", function() {
+        selectedMember = member;
+
         searchInput.value = member.display_name || member.email || "";
         resultsContainer.replaceChildren();
         resultsContainer.classList.add("hidden");
+
+        detailsContainer.classList.remove("hidden");
+
+        if (displayNameInput) {
+          displayNameInput.value = member.display_name || "";
+        }
+
+        if (profileMessage) {
+          profileMessage.textContent = "";
+        }
+
         displayMemberDetails(member);
       });
+
 
       resultsContainer.appendChild(result);
     });
