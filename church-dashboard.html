@@ -867,7 +867,9 @@ body.theme-charcoal-gold {
       </section>
 
 
+
 <section class="hidden" id="userAccess">
+
   <div class="section-heading">
     <div>
       <h2>User Access Management</h2>
@@ -876,53 +878,66 @@ body.theme-charcoal-gold {
     <span class="section-tag">CHURCH ADMINISTRATOR</span>
   </div>
 
-  <div class="overview-card">
-    <h3>Find a Church Member</h3>
-    <p>
-      Search using the member's display name or email address.
-      Select a matching member to view their account details.
-    </p>
+  <div class="user-access-layout">
 
-    
-<div class="form-group">
-  <label for="memberSearch">Member Name or Email</label>
-  <input
-    type="search"
-    id="memberSearch"
-    placeholder="Enter a member's name or email..."
-    autocomplete="off"
-  >
-</div>
+    <!-- LEFT PANEL: MEMBER SEARCH -->
+    <div class="member-search-panel">
 
-<button type="button" id="searchMembersButton">
-  Search Members
-</button>
+      <h3>Find a Church Member</h3>
 
-    <div
-      id="memberSearchResults"
-      class="hidden"
-      aria-live="polite"
-    ></div>
+      <p>
+        Search using the member's display name or email address.
+      </p>
 
-    <div
-      id="userAccessMessage"
-      class="overview-detail"
-      aria-live="polite"
-    >
-      Enter a member's name or email to begin searching.
+      <div class="form-group">
+        <label for="memberSearch">Member Name or Email</label>
+
+        <input
+          type="search"
+          id="memberSearch"
+          placeholder="Enter a member's name or email..."
+          autocomplete="off"
+        >
+      </div>
+
+      <button type="button" id="searchMembersButton">
+        Search Members
+      </button>
+
+      <div
+        id="memberSearchResults"
+        class="hidden"
+        aria-live="polite"
+      ></div>
+
+      <div
+        id="userAccessMessage"
+        class="overview-detail"
+        aria-live="polite"
+      >
+        Enter a member's name or email to begin searching.
+      </div>
+
     </div>
+
+    <!-- RIGHT PANEL: SELECTED MEMBER DETAILS -->
+    <div class="member-details-panel" id="selectedMemberDetails">
+
+      <h3>Selected Member Account</h3>
+
+      <div
+        id="selectedMemberProfile"
+        class="member-details-placeholder"
+      >
+        Select a church member from the search results to view their account details.
+      </div>
+
+      <div id="selectedMemberPermissions"></div>
+
+    </div>
+
   </div>
 
-  <div
-    class="overview-card hidden"
-    id="selectedMemberDetails"
-  >
-    <h3>Selected Member Account</h3>
-
-    <div id="selectedMemberProfile"></div>
-
-    <div id="selectedMemberPermissions"></div>
-  </div>
 </section>
       <div class="bottom-note">
         <strong>Revolving Bible:</strong>
