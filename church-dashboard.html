@@ -1085,7 +1085,6 @@ async function loadChurchMembers(churchId) {
       permissionsContainer.appendChild(list);
     }
 
-    detailsContainer.classList.remove("hidden");
     message.textContent = "Member account selected.";
   }
 
@@ -1094,8 +1093,7 @@ async function loadChurchMembers(churchId) {
 
     resultsContainer.replaceChildren();
     resultsContainer.classList.add("hidden");
-    detailsContainer.classList.add("hidden");
-
+    
     if (!searchTerm) {
       message.textContent = "Please enter a member name or email address.";
       searchInput.focus();
