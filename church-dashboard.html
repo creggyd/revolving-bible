@@ -531,6 +531,90 @@ body.theme-charcoal-gold {
   --green-dark: #202020;
 }
 
+/* User Access Management - Two Panel Layout */
+
+.user-access-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.5fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.member-search-panel,
+.member-details-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.member-search-panel h3,
+.member-details-panel h3 {
+  color: var(--green);
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.member-search-panel input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd5ce;
+  border-radius: 7px;
+  margin-bottom: 12px;
+}
+
+#searchMembersButton {
+  background: var(--green);
+  color: white;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  padding: 11px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#searchMembersButton:hover {
+  background: var(--green-dark);
+}
+
+.member-search-result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #f4f6f3;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 11px;
+  margin-top: 8px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.member-search-result:hover {
+  border-color: var(--gold);
+  background: #edf2ed;
+}
+
+.member-details-placeholder {
+  color: var(--muted);
+  background: #f4f6f3;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 25px 15px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+@media(max-width: 900px) {
+  .user-access-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive layout */
 
 @media(max-width: 1050px) {
