@@ -742,6 +742,88 @@ body.theme-charcoal-gold {
     flex-direction: column;
   }
 }
+
+/* Member Permission Management */
+
+.member-permission-editor {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.member-permission-editor h4 {
+  color: var(--green);
+  margin: 0 0 10px;
+}
+
+.member-permission-group {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f4f6f3;
+}
+
+.member-permission-group h5 {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 14px;
+}
+
+.member-permission-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.member-permission-item:last-child {
+  border-bottom: none;
+}
+
+.member-permission-item p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.member-permission-button {
+  min-width: 90px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: var(--green);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.member-permission-button.revoke {
+  background: #8b3030;
+}
+
+.member-permission-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#memberPermissionMessage {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  .member-permission-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 </style>
 </head>
 
@@ -993,7 +1075,21 @@ body.theme-charcoal-gold {
 
 <div id="selectedMemberPermissions"></div>
 
-<div id="memberPermissionManagement"></div>
+
+<div id="memberPermissionManagement" class="member-permission-editor">
+
+  <h4>Manage Member Permissions</h4>
+
+  <p>
+    Select the permissions this member should have.
+    You can grant or revoke access to individual church features.
+  </p>
+
+  <div id="memberPermissionControls"></div>
+
+  <div id="memberPermissionMessage" aria-live="polite"></div>
+
+</div>
 
 
     </div>
