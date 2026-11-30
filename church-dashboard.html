@@ -963,18 +963,37 @@ body.theme-charcoal-gold {
     </div>
 
     <!-- RIGHT PANEL: SELECTED MEMBER DETAILS -->
-    <div class="member-details-panel" id="selectedMemberDetails">
+    
+<div id="selectedMemberProfile"></div>
 
-      <h3>Selected Member Account</h3>
+<div class="member-name-editor">
+  <h4>Member Display Name</h4>
 
-      <div
-        id="selectedMemberProfile"
-        class="member-details-placeholder"
-      >
-        Select a church member from the search results to view their account details.
-      </div>
+  <label for="memberDisplayNameInput">
+    Church Display Name
+  </label>
 
-      <div id="selectedMemberPermissions"></div>
+  <input
+    type="text"
+    id="memberDisplayNameInput"
+    maxlength="100"
+    placeholder="Enter member's display name"
+  >
+
+  <button
+    type="button"
+    id="saveMemberDisplayNameButton"
+  >
+    Save Display Name
+  </button>
+
+  <div id="memberProfileMessage" aria-live="polite"></div>
+</div>
+
+<div id="selectedMemberPermissions"></div>
+
+<div id="memberPermissionManagement"></div>
+
 
     </div>
 
