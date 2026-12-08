@@ -1291,12 +1291,16 @@ async function loadChurchMembers(churchId) {
       return;
     }
 
-    const groups = {
-      dashboard: "Dashboard Access",
-      events: "Special Services & Events",
-      programme: "Digital Service Programme",
-      readings: "Scripture Readings",
-      branding: "Church Branding"
+  
+const groups = {
+  dashboard: "Dashboard Access",
+  events: "Special Services & Events",
+  programme: "Digital Service Programme",
+  readings: "Scripture Readings",
+  branding: "Church Branding",
+  study: "Weekly Scripture Study"
+};
+
     };
 
     const codes = Array.isArray(member.permission_codes)
