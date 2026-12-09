@@ -1706,6 +1706,7 @@ function showDashboard(church, membership) {
   }
 if (isChurchAdmin) {
   loadChurchMembers(church.id);
+configureStudyManagement(church);
 }
   applyChurchTheme(church.theme_key || "forest_green");
 
@@ -1714,7 +1715,27 @@ if (isChurchAdmin) {
   statusMessage.textContent = "";
   statusMessage.className = "message";
 }
-async function verifyChurchAccess(user) {
+async function configureStudyManagement(church) {
+  const studyLink =
+    document.getElementById("studyManagementNavLink");
+
+  const studySection =
+    document.getElementById("studyManagement");
+
+  if (!studyLink || !studySection) return;
+
+  const { data: canManageStudy, error } =
+    await supabaseClient.rpc("has_church_permission", {
+      p_church_id: church.id,
+      p_permission_code: "study.manage"
+    });
+
+  const allowed = !error && canManageStudy === true;
+
+  studyLink.classList.toggle("hidden", !allowed);
+  studySection.classList.toggle("hidden", !allowed);
+}
+  async function verifyChurchAccess(user) {
   showMessage("Verifying your church access...", "success");
 
   const { data: memberships, error: membershipError } =
