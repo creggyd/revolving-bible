@@ -67,6 +67,8 @@
     }
   </style>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
 <body>
 
@@ -83,6 +85,19 @@
   <footer>
     Revolving Bible · Keeping Scripture Present in Everyday Life
   </footer>
+
+  <script>
+    const SUPABASE_URL =
+      "https://tthgeaiokpltmfxxmibb.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_FSBEnnrDXG1ysm5IDU71Gw_KeBEyp9t";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+  </script>
 
 </body>
 </html>
