@@ -991,6 +991,96 @@ body.theme-charcoal-gold {
       </section>
 
 
+<section class="hidden" id="studyManagement">
+
+  <div class="section-heading">
+    <div>
+      <h2>Weekly Scripture Study Management</h2>
+      <p>Create, prepare and publish your church's weekly Bible studies.</p>
+    </div>
+    <span class="section-tag">STUDY MANAGEMENT</span>
+  </div>
+
+  <div class="member-search-panel">
+
+    <h3>Create a Weekly Study</h3>
+
+    <div class="form-group">
+      <label for="studyTitleInput">Study Title</label>
+      <input
+        type="text"
+        id="studyTitleInput"
+        maxlength="200"
+        placeholder="Enter the study title"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="studyThemeInput">Study Theme</label>
+      <input
+        type="text"
+        id="studyThemeInput"
+        maxlength="300"
+        placeholder="Enter the main theme"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="studyReferenceInput">KJV Bible Passage Reference</label>
+      <input
+        type="text"
+        id="studyReferenceInput"
+        maxlength="200"
+        placeholder="Example: John 3:1–17"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="studyIntroductionInput">Study Introduction</label>
+      <textarea
+        id="studyIntroductionInput"
+        rows="6"
+        placeholder="Write an introduction to this week's study..."
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="studyStartDateInput">Study Start Date</label>
+      <input type="date" id="studyStartDateInput">
+    </div>
+
+    <div class="form-group">
+      <label for="studyEndDateInput">Study End Date</label>
+      <input type="date" id="studyEndDateInput">
+    </div>
+
+    <div class="form-group">
+      <button type="button" id="saveStudyDraftButton">
+        Save as Draft
+      </button>
+
+      <button type="button" id="publishStudyButton">
+        Publish Study
+      </button>
+    </div>
+
+    <div id="studyManagementMessage"
+         class="overview-detail"
+         aria-live="polite">
+      Complete the study details above to get started.
+    </div>
+
+  </div>
+
+  <div class="member-search-panel">
+    <h3>Existing Weekly Studies</h3>
+    <div id="existingStudiesList">
+      Your saved studies will appear here.
+    </div>
+  </div>
+
+</section>
+
 
 <section class="hidden" id="userAccess">
 
