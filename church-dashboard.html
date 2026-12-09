@@ -888,7 +888,7 @@ body.theme-charcoal-gold {
       <a class="nav-link" href="church-events.html">
         <span class="nav-icon">🗓</span> Special Services & Events
       </a>
-      <a class="nav-link" href="#study">
+      <a class="nav-link" href="weekly-study.html" id="weeklyStudyNavLink">
         <span class="nav-icon">📚</span> Weekly Scripture Study
       </a>
       <a class="nav-link hidden" href="#userAccess" id="userAccessNavLink">
@@ -1558,7 +1558,14 @@ const groups = {
 }
 function showDashboard(church, membership) {
   document.getElementById("churchName").textContent = church.name;
+  const weeklyStudyLink =
+    document.getElementById("weeklyStudyNavLink");
 
+  if (weeklyStudyLink) {
+    weeklyStudyLink.href =
+      "weekly-study.html?church_id=" +
+      encodeURIComponent(church.id);
+  }
   const churchInitial = document.getElementById("churchInitial");
 
   if (churchInitial) {
