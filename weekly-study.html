@@ -111,5 +111,67 @@
     );
   </script>
 
+  <script>
+    async function loadPublishedStudy() {
+      const studyMessage =
+        document.getElementById("studyMessage");
+
+      const pageParameters =
+        new URLSearchParams(window.location.search);
+
+      const churchId = pageParameters.get("church_id");
+
+      if (!churchId) {
+        studyMessage.textContent =
+          "Please open this study using your church's Weekly Scripture Study link.";
+        return;
+      }
+
+      studyMessage.textContent = "Loading the published study...";
+
+      const { data: study, error } = await supabaseClient
+        .from("church_weekly_studies")
+        .select(
+          "title, theme, introduction, passage_reference, study_start_date, study_end_date"
+        )
+        .eq("church_id", churchId)
+        .eq("status", "published")
+        .order("study_start_date", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (error) {
+        studyMessage.textContent =
+          "We could not load the study. Please try again later.";
+        return;
+      }
+
+      if (!study) {
+        document.getElementById("studyTitle").textContent =
+          "No Published Study";
+
+        studyMessage.textContent =
+          "Your church has not published a weekly study yet.";
+        return;
+      }
+
+      document.getElementById("studyTitle").textContent =
+        study.title || "Weekly Scripture Study";
+
+      document.getElementById("studyTheme").textContent =
+        study.theme || "";
+
+      document.getElementById("studyReference").textContent =
+        study.passage_reference || "";
+
+      document.getElementById("studyIntroduction").textContent =
+        study.introduction || "";
+
+      studyMessage.textContent = "Study loaded successfully.";
+    }
+
+    loadPublishedStudy();
+  </script>
+
 </body>
 </html>
